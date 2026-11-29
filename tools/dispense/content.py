@@ -60,5 +60,5 @@ CHAPTERS = [
    ["Bembo difende il volgare letterario, regolato sul binomio <b>Petrarca</b>-<b>Boccaccio</b>, con riserve su <b>Dante</b>.",
     "La lessicografia della prima metà del secolo ha in <b>Alunno</b> il suo vocabolario più noto.",
     "La <b>Controriforma</b> condiziona Salviati e la Chiesa cattolica mantiene il latino nella liturgia fino al <b>1965</b>, a differenza dei paesi riformati."]),
- ], ["<b>Collegamenti da ricordare:</b> koinè quattrocentesca → Manuzio e Bembo → grammatiche → Accademie → Crusca (<b>1612</b>) → opposizioni di Beni e Tassoni (Cap. 6)."]*2),
+ ], ["<b>Collegamenti da ricordare:</b> koinè quattrocentesca → Manuzio e Bembo → grammatiche → Accademie → Crusca (<b>1612</b>) → opposizioni di Beni e Tassoni (Cap. 6)."]),
 ]

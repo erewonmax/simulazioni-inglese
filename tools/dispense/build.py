@@ -9,9 +9,13 @@ from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate, Paragraph, 
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from pypdf import PdfReader, PdfWriter
-from content import CHAPTERS
-
+import importlib
+# uso: build.py SRC OUT [modulo_contenuti PRIMA ULTIMA]   (default: content 10 13)
 SRC, OUT = sys.argv[1], sys.argv[2]
+MOD = importlib.import_module(sys.argv[3] if len(sys.argv) > 3 else "content")
+CHAPTERS = MOD.CHAPTERS
+PREFIX = getattr(MOD, "PREFIX", "<b>Riassunto concettuale.</b> ")
+NOTE = getattr(MOD, "NOTE", None)
 FD = "/usr/share/fonts/truetype/crosextra/"
 for n, f in [("Carlito","Regular"),("Carlito-Bold","Bold"),("Carlito-Italic","Italic"),("Carlito-BoldItalic","BoldItalic")]:
     pdfmetrics.registerFont(TTFont(n, FD+f"Carlito-{f}.ttf"))
@@ -47,11 +51,12 @@ story = []
 for ci, (title, sections, links) in enumerate(CHAPTERS):
     if ci: story.append(PageBreak())
     story.append(Paragraph(title, chap))
+    if NOTE: story.append(Paragraph(NOTE, atl))
     for head, atlante, summary, items in sections:
         story.append(Paragraph(head, h2))
         if atlante: story.append(Paragraph(atlante, atl))
-        story.append(Paragraph("<b>Riassunto concettuale.</b> " + summary, body))
-        story.append(frasi(items))
+        story.append(Paragraph(PREFIX + summary, body))
+        if items: story.append(frasi(items))
     for l in links: story.append(Paragraph(l, link))
 
 buf = io.BytesIO()
@@ -61,7 +66,7 @@ doc.addPageTemplates([PageTemplate("p", [frame])])
 doc.build(story)
 new = PdfReader(io.BytesIO(buf.getvalue()))
 src = PdfReader(SRC)
-FIRST, LAST = 10, 13          # pagine sostituite (1-based)
+FIRST, LAST = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (10, 13)   # pagine sostituite (1-based)
 n_new = len(new.pages)
 shift = n_new - (LAST - FIRST + 1)
 print("pagine nuove:", n_new, "shift:", shift)
